@@ -1,0 +1,94 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Production builds
+build/
+dist/
+out/
+/release/
+/dist_electron/
+/app/dist/
+/app/build/
+
+# Build artifacts & binaries
+*.exe
+*.dmg
+*.AppImage
+*.snap
+*.deb
+*.rpm
+*.tgz
+*.zip
+*.rar
+
+# Heavy assets & external tools
+/cslol-manager/
+/cslol-manager-*/
+/lol-skins-main/
+/custom_skins/
+/custom_maps/
+/fonts/
+*.fantome
+
+# Loose root images & icons
+/custom_skin.png
+/logo.png
+/logo.ico
+/logo-min.ico
+/build.ico
+/ChatGPT*.ico
+/ChatGPT*.png
+
+# License server
+/license-server/
+
+# Portable runtime config
+portable-settings.json
+portable-manifest.json
+test-update-*.json
+
+# Scripts & misc
+push-to-github.ps1
+setup.bat
+*.backup
+
+# Dev environment
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Caches
+.npm
+.eslintcache
+.cache
+.parcel-cache
+.nyc_output
+coverage/
+*.lcov
+
+# Runtime
+pids
+*.pid
+*.seed
+*.pid.lock
+logs
+*.log
+
+# Misc
+/user-data/
+/app-data/
+settings.json
+user-preferences.json
+/ui/
+/assets/

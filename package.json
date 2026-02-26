@@ -1,0 +1,154 @@
+{
+  "name": "riftchanger",
+  "version": "1.0.0",
+  "description": "League of Legends Skin Manager",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "private": true,
+  "author": "RiftChanger Team",
+  "scripts": {
+    "start": "craco start",
+    "start-fast": "cross-env FAST_REFRESH=true craco start",
+    "build": "cross-env GENERATE_SOURCEMAP=false craco build",
+    "test": "craco test",
+    "eject": "react-scripts eject",
+    "dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "dev-fast": "concurrently \"npm run start-fast\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron": "electron .",
+    "electron-dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "build-electron": "npm run build && electron-builder",
+    "build-portable": "npm run build && electron-builder --win portable",
+    "build-optimized": "npm run build && electron-builder --win portable --publish=never --config.compression=maximum",
+    "dist": "npm run build && electron-builder --publish=never",
+    "dist-portable": "npm run build && electron-builder --win portable --publish=never",
+    "build-updater": "npm run build && electron-builder --win portable --publish=never",
+    "publish-update": "npm run build && electron-builder --win portable --publish=always"
+  },
+  "build": {
+    "appId": "com.riftchanger.app",
+    "productName": "RiftChanger",
+    "copyright": "Copyright © 2024 RiftChanger Team. All rights reserved.",
+        "extends": null,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "build/**/*",
+      "electron/main.js",
+      "electron/preload.js",
+      "package.json",
+      "public/logo.ico",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!.editorconfig",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+      "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+      "!**/{appveyor.yml,.travis.yml,circle.yml}",
+      "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!node_modules/*.d.ts",
+      "!node_modules/.bin",
+      "!**/*.map",
+      "!src/**/*",
+      "!public/*.png",
+      "!public/*.jpg",
+      "!public/*.jpeg",
+      "!cslol-manager/**/*",
+      "!lol-skins-main/**/*",
+      "!custom_skins/**/*",
+      "!fonts/**/*"
+    ],
+    "extraFiles": [
+      {
+        "from": "public/logo.ico",
+        "to": "logo.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "publisherName": "RiftChanger Team",
+      "verifyUpdateCodeSignature": false,
+      "requestedExecutionLevel": "asInvoker",
+      "legalTrademarks": "RiftChanger - League of Legends Skin Manager",
+      "icon": "public/logo.ico"
+    },
+    "portable": {
+      "artifactName": "RiftChanger-Portable.exe",
+      "requestExecutionLevel": "user",
+      "unpackDirName": "RiftChanger"
+    },
+    "compression": "maximum",
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RiftChanger",
+      "perMachine": false,
+      "runAfterFinish": false,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "adm-zip": "^0.5.10",
+    "axios": "^1.10.0",
+    "chokidar": "^3.5.3",
+    "date-fns": "^2.30.0",
+    "electron-is-dev": "^2.0.0",
+        "electron-store": "^8.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.6.3",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "devDependencies": {
+    "@craco/craco": "^7.1.0",
+    "@electron-forge/cli": "^7.8.1",
+    "@electron-forge/maker-squirrel": "^7.8.1",
+    "autoprefixer": "^10.4.14",
+    "concurrently": "^8.2.0",
+    "cross-env": "^7.0.3",
+    "electron": "^26.6.10",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^3.3.2",
+    "wait-on": "^7.0.1"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
